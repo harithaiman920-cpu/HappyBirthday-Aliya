@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Aliya</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. ROYAL THEME VARIABLES --- */
+        :root {
+            /* Deepest Royal Purple & Gold */
+            --bg-gradient: linear-gradient(135deg, #120524 0%, #2e0b4d 50%, #1a052e 100%);
+            --glass-bg: rgba(20, 10, 30, 0.75);
+            --glass-border: rgba(212, 175, 55, 0.4); 
+            --gold-gradient: linear-gradient(to bottom right, #fce38a, #d4af37, #f38181); 
+            --gold-solid: #d4af37;
+            --text-gold: #fcf6ba;
+            --text-white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-white);
+        }
+
+        /* --- 2. MAIN CONTAINER --- */
+        .glass-panel {
+            width: 95%;
+            max-width: 500px;
+            min-height: 800px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: 0 0 60px rgba(0,0,0,0.8);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        /* --- 3. SCENE ANIMATIONS --- */
+        .scene {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.9);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            padding: 20px;
+        }
+
+        .scene.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        /* --- 4. TYPOGRAPHY & BUTTONS --- */
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--text-gold);
+            text-shadow: 0 2px 15px rgba(212, 175, 55, 0.3);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--text-gold);
+            margin-bottom: 20px;
+        }
+
+        p { 
+            line-height: 1.8; 
+            color: #e0e0e0; 
+            margin-bottom: 20px; 
+            font-size: 1rem;
+        }
+
+        .btn-gold {
+            padding: 15px 45px;
+            background: linear-gradient(45deg, #d4af37, #f7ef8a, #d4af37);
+            border: none;
+            border-radius: 50px;
+            color: #3e2723;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(212, 175, 55, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 100;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-gold:hover { 
+            transform: scale(1.05); 
+            box-shadow: 0 10px 35px rgba(212, 175, 55, 0.7);
+        }
+
+        .btn-deny { 
+            background: transparent; 
+            border: 2px solid #d4af37; 
+            color: #d4af37; 
+            margin-left: 15px; 
+            box-shadow: none;
+        }
+        .btn-deny:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* --- 5. IMAGE FRAME --- */
+        .photo-frame {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #aa771c);
+            margin-bottom: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+        .photo-frame img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #1a0b2e;
+        }
+
+        /* --- 6. ENVELOPE (Text Hidden Initially) --- */
+        .envelope-wrapper {
+            height: 320px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: #fff;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            border-radius: 5px;
+        }
+        .envelope:hover { transform: translateY(-5px); }
+
+        .flap {
+            position: absolute; top: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 140px solid #ececec;
+            transform-origin: top;
+            transition: transform 0.8s ease-in-out;
+            z-index: 5;
+        }
+
+        .pocket {
+            position: absolute; bottom: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-bottom: 130px solid #f8f8f8;
+            z-index: 4;
+        }
+
+        /* The Card */
+        .letter {
+            position: absolute;
+            bottom: 0; left: 10px;
+            width: 300px;
+            height: 200px;
+            background: #fff;
+            border: 2px solid #d4af37;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1; /* Hidden inside */
+            transition: transform 1s 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .letter h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: #d4af37;
+            opacity: 0; /* INVISIBLE INITIALLY */
+            transition: opacity 0.5s 1.2s; /* Fades in AFTER sliding up */
+            transform: translateY(10px);
+        }
+
+        /* Open State */
+        .envelope.open .flap { transform: rotateX(180deg); z-index: 0; }
+        .envelope.open .letter { transform: translateY(-130px); z-index: 6; }
+        .envelope.open .letter h3 { opacity: 1; transform: translateY(0); }
+
+        /* --- 7. ROYAL CAKE --- */
+        .cake-container {
+            position: relative;
+            margin-top: 80px;
+            transform: scale(1.4);
+        }
+
+        .cake-body {
+            width: 240px; height: 90px;
+            background: #5d4037; /* Chocolate */
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.3);
+        }
+
+        .icing {
+            position: absolute; top: 0; left: -5px;
+            width: 250px; height: 45px;
+            background: #f06292; /* Pink */
+            border-radius: 15px;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .candles {
+            position: absolute; top: -55px; width: 100%;
+            display: flex; justify-content: center; gap: 25px;
+            z-index: 1;
+        }
+
+        .candle {
+            width: 16px; height: 60px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 5px, #42a5f5 5px, #42a5f5 10px);
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .flame {
+            position: absolute; top: -28px; left: 50%;
+            transform: translateX(-50%);
+            width: 16px; height: 28px;
+            background: radial-gradient(ellipse at bottom, #ffd54f, #ff6f00);
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 20px #ffd54f;
+            animation: flicker 1s infinite alternate;
+        }
+
+        .smoke {
+            position: absolute; top: -30px; left: 50%;
+            width: 8px; height: 40px;
+            background: rgba(255,255,255,0.5);
+            filter: blur(5px);
+            opacity: 0;
+            transform: translateX(-50%);
+        }
+
+        @keyframes flicker { 0% { transform: translateX(-50%) scale(1); opacity: 1; } 100% { transform: translateX(-50%) scale(1.1); opacity: 0.9; } }
+        .flame.out { opacity: 0; transform: translateX(-50%) scale(0); transition: 0.5s; }
+        .smoke.rise { animation: smokeUp 2s forwards; }
+        @keyframes smokeUp { 100% { opacity: 0; top: -100px; transform: translateX(-50%) scale(3); } }
+
+        /* --- 8. FINAL WISH (SPACING FIX) --- */
+        .final-wish-scroll {
+            width: 100%;
+            max-height: 70vh;
+            overflow-y: auto;
+            padding-right: 5px;
+            scrollbar-width: none; 
+        }
+        .final-wish-scroll::-webkit-scrollbar { display: none; }
+
+        .polaroid {
+            background: white;
+            padding: 12px 12px 45px 12px;
+            transform: rotate(-2deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin: 0 auto 25px auto;
+            width: 180px;
+            animation: float 5s ease-in-out infinite;
+        }
+        .polaroid img { width: 100%; display: block; }
+        @keyframes float { 0%, 100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(-2deg) translateY(-8px); } }
+
+        /* SPACED TEXT STYLES */
+        .wish-header {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: var(--text-gold);
+            margin-bottom: 5px;
+        }
+
+        .wish-sub {
+            font-size: 1.2rem;
+            margin-bottom: 25px; /* Spacing for emojis */
+            letter-spacing: 2px;
+        }
+
+        .wish-poem {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #f0f0f0;
+            margin: 45px 0; /* Huge vertical spacing */
+            line-height: 2.2; /* Breathable line height */
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 25px 0;
+        }
+
+        .wish-bullets {
+            text-align: left;
+            margin: 30px auto; 
+            width: 90%;
+            font-size: 1rem;
+            line-height: 2.8; /* WIDE Spacing between bullets */
+            color: #fff;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="confetti" style="position:fixed; top:0; left:0; pointer-events:none; z-index:99;"></canvas>
+
+    <div class="glass-panel">
+        
+        <div id="scene1" class="scene active">
+            <h1>Welcome</h1>
+            <p>A royal surprise awaits you.</p>
+            <button class="btn-gold" onclick="nextScene(2)">Open</button>
+        </div>
+
+        <div id="scene2" class="scene">
+            <h2>Is this you?</h2>
+            <div class="photo-frame">
+                <img src="person.jpeg" onerror="this.src='https://via.placeholder.com/200?text=Fatihah'">
+            </div>
+            <div>
+                <button class="btn-gold" onclick="nextScene(3)">Yes</button>
+                <button class="btn-gold btn-deny" onclick="forceClose()">No</button>
+            </div>
+        </div>
+
+        <div id="scene3" class="scene">
+            <div class="envelope-wrapper">
+                <div class="envelope" id="envelope" onclick="openEnvelope()">
+                    <div class="flap"></div>
+                    <div class="pocket"></div>
+                    <div class="letter">
+                        <h3>This is for you</h3>
+                    </div>
+                </div>
+            </div>
+            <p id="env-text" style="margin-top: -20px; font-size: 0.9rem; opacity: 0.8;">Tap the envelope</p>
+            <button id="btn-reveal" class="btn-gold" style="opacity:0; pointer-events: none; transition: opacity 1s;" onclick="nextScene(4)">
+                See Surprise
+            </button>
+        </div>
+
+        <div id="scene4" class="scene">
+            <h2 style="font-size: 2.2rem; margin-bottom: 10px; color: #f06292;">Make a Wish!</h2>
+            <p style="font-size: 1rem; margin-bottom: 40px;">Close your eyes and blow out the candles.</p>
+            
+            <div class="cake-container" id="cake">
+                <div class="candles">
+                    <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                    <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                    <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                </div>
+                <div class="cake-body">
+                    <div class="icing"></div>
+                </div>
+            </div>
+
+            <br><br><br>
+            <button class="btn-gold" onclick="blowCandles()">💨 Blow Candles</button>
+        </div>
+
+        <div id="scene5" class="scene">
+            <div class="final-wish-scroll">
+                <div class="polaroid">
+                    <img src="person.jpeg" onerror="this.src='https://via.placeholder.com/200'">
+                </div>
+
+                <div class="wish-header">Happy Birthday Aliya✨</div>
+                <div class="wish-sub">❤️❤️❤️❤️</div>
+                <div class="wish-sub">🎉🎊🎁🎉🎊🎊🎁🎉🎊🎁🥳</div>
+
+                <div class="wish-poem">
+                    Tiada kata² yang istimewa,<br>
+                    Hanya ucapan ringkas yang mampu ucapkan.
+                </div>
+
+                <div class="wish-bullets">
+                    ⚜️ Semoga diberikan kesihatan yang baik 💪🏻<br>
+                    ⚜️ Semoga dipanjangkan umur 🏃🏻‍♂️<br>
+                    ⚜️ Semoga dilimpahkan rezeki yang luas.<br>
+                    ⚜️ Semoga menjadi insan yang terbaik untuk diri sendiri dan keluarga.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 1. NAVIGATION ---
+        function nextScene(num) {
+            const active = document.querySelector('.scene.active');
+            active.classList.remove('active');
+            
+            setTimeout(() => {
+                document.getElementById('scene' + num).classList.add('active');
+            }, 500);
+        }
+
+        // --- 2. FORCE CLOSE LOGIC (UPDATED) ---
+        function forceClose() {
+            // 1. Blackout Screen with Text
+            document.body.innerHTML = `
+                <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh; background:#000; color:#d4af37; text-align:center; font-family: 'Cinzel', serif;">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Access Denied</h1>
+                    <p style="color: #fff; font-family: 'Montserrat', sans-serif;">This sanctuary is not for you.</p>
+                    <p style="color: #666; font-size: 0.8rem; margin-top: 20px;">Closing in 3 seconds...</p>
+                </div>
+            `;
+            document.body.style.background = "#000";
+
+            // 2. Wait 3 Seconds then Close
+            setTimeout(() => {
+                window.close();
+                // Fallback if browser blocks close
+                document.body.innerHTML = `
+                <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh; background:#000; color:#d4af37; text-align:center;">
+                    <h1 style="font-family: 'Cinzel', serif;">Goodbye.</h1>
+                    <p style="color:#fff;">(Please close this tab manually)</p>
+                </div>
+                `;
+            }, 3000);
+        }
+
+        // --- 3. ENVELOPE LOGIC ---
+        function openEnvelope() {
+            const env = document.getElementById('envelope');
+            const btn = document.getElementById('btn-reveal');
+            const txt = document.getElementById('env-text');
+
+            if(!env.classList.contains('open')) {
+                env.classList.add('open');
+                txt.style.opacity = '0';
+                
+                setTimeout(() => {
+                    btn.style.opacity = '1';
+                    btn.style.pointerEvents = 'all';
+                }, 1500);
+            }
+        }
+
+        // --- 4. CANDLE & AUDIO LOGIC ---
+        function blowCandles() {
+            const flames = document.querySelectorAll('.flame');
+            const smokes = document.querySelectorAll('.smoke');
+            const cake = document.getElementById('cake');
+            const audio = document.getElementById('bg-music');
+
+            // Play Music
+            audio.volume = 0.8;
+            audio.play().catch(e => console.log("Audio Blocked:", e));
+
+            // Visual Effects
+            flames.forEach(f => f.classList.add('out'));
+            
+            setTimeout(() => {
+                smokes.forEach(s => s.classList.add('rise'));
+            }, 300);
+
+            setTimeout(() => {
+                cake.style.opacity = '0';
+                cake.style.transform = 'translateY(50px) scale(0.8)';
+                cake.style.transition = 'all 1.5s';
+            }, 1500);
+
+            setTimeout(() => {
+                nextScene(5);
+                startConfetti();
+            }, 2500);
+        }
+
+        // --- 5. CONFETTI EFFECT ---
+        function startConfetti() {
+            const canvas = document.getElementById('confetti');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#ffd700', '#f06292', '#ffffff', '#4fc3f7'];
+
+            for(let i=0; i<150; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 4,
+                    speedY: Math.random() * 3 + 2,
+                    speedX: Math.random() * 2 - 1,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    spin: Math.random() * 5 - 2.5
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0,0,canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.rotation += p.spin;
+                    
+                    if(p.y > canvas.height) {
+                        p.y = -10;
+                        p.x = Math.random() * canvas.width;
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation * Math.PI / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                    ctx.restore();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('confetti');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
